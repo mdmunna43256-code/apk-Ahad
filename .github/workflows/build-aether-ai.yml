@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "AETHER_AI_V1_CLOUD_BUILD.zip"
+      - ".github/workflows/build-aether-ai.yml"
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +19,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: yes | sdkmanager --licenses
       - name: Install Android SDK
         run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Extract AETHER AI project
