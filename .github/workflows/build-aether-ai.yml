@@ -28,7 +28,12 @@ jobs:
         run: |
           unzip -q AETHER_AI_V1_CLOUD_BUILD.zip -d extracted
           cd extracted/AETHER_AI_V1
-          python3 -c "p='settings.gradle';s=open(p).read();s=s.replace('google();','google(); maven { url \\\"https://maven-central.storage-download.googleapis.com/maven2/\\\" }');open(p,'w').write(s)"
+          python3 - <<'PY'
+          p = "settings.gradle"
+          s = open(p).read()
+          s = s.replace("mavenCentral()", 'maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }')
+          open(p, "w").write(s)
+          PY
           gradle assembleDebug --refresh-dependencies
       - uses: actions/upload-artifact@v4
         with:
