@@ -28,7 +28,8 @@ jobs:
         run: |
           unzip -q AETHER_AI_V1_CLOUD_BUILD.zip -d extracted
           cd extracted/AETHER_AI_V1
-          gradle assembleDebug
+          sed -i "/google();/a\\        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }" settings.gradle
+          gradle assembleDebug --refresh-dependencies
       - uses: actions/upload-artifact@v4
         with:
           name: AETHER-AI-debug-apk
